@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DR.S | Yerli Mühendislik Motosiklet Kaskları</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-zinc-900 antialiased">
+  <header class="sticky top-0 z-30 bg-zinc-950 text-white border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="text-xl font-black tracking-wider">DR<span class="text-red-600">.</span>S</a>
+      <nav class="hidden md:flex gap-6 text-sm text-zinc-300">
+        <a href="#modeller" class="hover:text-white">Modeller</a>
+        <a href="#beden" class="hover:text-white">Beden Rehberi</a>
+        <a href="#iletisim" class="hover:text-white">Ön Sipariş</a>
+      </nav>
+      <a href="#iletisim" class="bg-red-600 hover:bg-red-500 text-white text-sm font-semibold px-4 py-2 rounded">
+        Ön Sipariş
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-16 space-y-20">
+    <section class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-red-600">
+          ECE 22.06 Hedefli Tasarım
+        </span>
+        <h1 class="text-4xl md:text-5xl font-black tracking-tight leading-tight">
+          Yerli Mühendislik. Pist Standardında Koruma.
+        </h1>
+        <p class="text-zinc-600 text-lg">
+          DR.S kask serisi; aerodinamik kabuk yapısı, çok yoğunluklu EPS iç katman ve günlük sürüş konforunu bir araya getirir.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#iletisim" class="bg-zinc-950 text-white px-6 py-3 rounded font-semibold">Ön Kayıt Oluştur</a>
+          <a href="#beden" class="border border-zinc-300 px-6 py-3 rounded font-semibold">Bedenini Hesapla</a>
+        </div>
+      </div>
+      <div class="bg-white border border-zinc-200 rounded-2xl p-6 text-center shadow-sm">
+        <p class="text-sm text-zinc-500">Görsellerin <code>drs-website/assets</code> altında yüklü.</p>
+        <p class="text-xs text-zinc-400 mt-2">İstersen görsel yollarını bu karta bağlayabiliriz.</p>
+      </div>
+    </section>
+
+    <section id="modeller" class="space-y-6">
+      <h2 class="text-2xl font-extrabold">Koleksiyon</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white border border-zinc-200 rounded-xl p-6 space-y-2">
+          <h3 class="font-bold text-lg">DR.S Track R1</h3>
+          <p class="text-sm text-zinc-600">Kompozit kabuk, Double-D kilit, Pinlock uyumlu vizör.</p>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-xl p-6 space-y-2">
+          <h3 class="font-bold text-lg">DR.S Tour GT</h3>
+          <p class="text-sm text-zinc-600">Güneş vizörlü, interkom yuvalı uzun yol kaskı.</p>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-xl p-6 space-y-2">
+          <h3 class="font-bold text-lg">DR.S Urban S</h3>
+          <p class="text-sm text-zinc-600">Hafif şehir içi kabuk, yüksek hava akışı.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="beden" class="bg-white border border-zinc-200 rounded-2xl p-8 max-w-xl space-y-4">
+      <h2 class="text-2xl font-extrabold">Beden Hesaplayıcı</h2>
+      <label class="block text-sm font-medium">Baş çevreniz (cm)</label>
+      <div class="flex gap-3">
+        <input id="cmInput" type="number" min="52" max="64" value="58" class="border border-zinc-300 rounded px-3 py-2 w-32" />
+        <button onclick="calcSize()" class="bg-red-600 text-white px-4 py-2 rounded font-semibold">Hesapla</button>
+      </div>
+      <p id="sizeResult" class="font-bold text-zinc-900">Önerilen beden: M</p>
+    </section>
+
+    <section id="iletisim" class="bg-white border border-zinc-200 rounded-2xl p-8 max-w-xl space-y-4">
+      <h2 class="text-2xl font-extrabold">Ön Sipariş / Bayi Başvurusu</h2>
+      <form action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
+        <!-- Web3Forms Access Key'ini buraya yapıştır -->
+        <input type="hidden" name="access_key" value="BURAYA_ACCESS_KEY_YAZ" />
+        <input type="text" name="name" required placeholder="Ad Soyad / Firma" class="w-full border border-zinc-300 rounded px-3 py-2" />
+        <input type="email" name="email" required placeholder="E-posta adresi" class="w-full border border-zinc-300 rounded px-3 py-2" />
+        <textarea name="message" rows="3" placeholder="İlgilendiğiniz model ve beden" class="w-full border border-zinc-300 rounded px-3 py-2"></textarea>
+        <button type="submit" class="bg-zinc-950 text-white px-5 py-2.5 rounded font-semibold">Gönder</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function calcSize() {
+      const cm = Number(document.getElementById('cmInput').value);
+      let size = 'M';
+      if (cm <= 54) size = 'XS';
+      else if (cm <= 56) size = 'S';
+      else if (cm <= 58) size = 'M';
+      else if (cm <= 60) size = 'L';
+      else if (cm <= 62) size = 'XL';
+      else size = 'XXL';
+      document.getElementById('sizeResult').textContent = 'Önerilen beden: ' + size;
+    }
+  </script>
+</body>
+</html>
